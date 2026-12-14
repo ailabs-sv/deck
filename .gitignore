@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.iml
+*.swp
+
+# Flutter and Dart, also covered by each package's own .gitignore
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+
+# Per-machine signing: each Mac app reads its team from this file
+*.local.xcconfig
+
+# Android secrets and machine paths
+local.properties
+key.properties
+*.keystore
+*.jks
+
+# Logs and recordings left by test runs and device sessions
+*.log
+*.gesture-telemetry.json
+packages/deck_link/example/run.txt
+
+# Claude Code's per-user settings
+.claude/settings.local.json

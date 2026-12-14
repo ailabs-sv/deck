@@ -1,0 +1,22 @@
+name: example
+description: Hardware check for deck_link. Run it on a Mac and a phone.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  deck_link:
+    path: ..
+  deck_protocol:
+    path: ../../deck_protocol
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

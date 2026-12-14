@@ -1,0 +1,27 @@
+name: deck_ui
+description: "How a deck page looks, shared by the phone and the Mac editor: block layout, colours, icons and motion."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  deck_protocol:
+    path: ../deck_protocol
+  lucide_icons_flutter: ^4.0.5
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: fonts/Figtree.ttf

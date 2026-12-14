@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DeckColors.light.ground, so there is no flash before the first Flutter frame. -->
+    <color name="ground">#EBEBED</color>
+</resources>

@@ -1,0 +1,21 @@
+name: deck_link
+description: The Bluetooth link between the Deck phone app and the Mac.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  deck_protocol:
+    path: ../deck_protocol
+  flutter:
+    sdk: flutter
+  universal_ble: ^3.4.2
+
+dev_dependencies:
+  fake_async: ^1.3.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
