@@ -5,7 +5,7 @@ Flutter on both sides. The folder map is at the top of `docs/ARCHITECTURE.md`.
 Read:
 
 - `docs/ARCHITECTURE.md` before touching messages, Bluetooth, the host's
-  actions, widgets or the meeting page.
+  actions, the macOS plugin (`mac_actions`), widgets or the meeting page.
 - `docs/DESIGN.md` before changing anything the user sees on the phone or in
   the Mac editor.
 
@@ -27,7 +27,8 @@ flutter test
 Folders: `packages/deck_protocol`, `packages/deck_ui`, `packages/deck_link`,
 `packages/mac_actions`, `apps/deck`, `apps/host`. Lines such
 as `request failed: boom` or `dropped a malformed message` in the test output
-are expected: tests feed in bad input on purpose.
+are expected: tests feed in bad input on purpose. `mac_actions` also has Swift
+tests and a test bench, described under "macOS actions" in `docs/ARCHITECTURE.md`.
 
 Skipped tests are opt-in, through `--dart-define`:
 
@@ -76,16 +77,13 @@ whose purpose fits, and ask before adding another `.md` file.
 
 | File | Purpose |
 | --- | --- |
-| `README.md` | What Deck is, install, update, uninstall, troubleshooting, development. |
-| `AGENTS.md` | This file: how agents work in this repo. |
+| `README.md` | For people: what Deck is, install, update, uninstall, troubleshooting, running with fakes. |
+| `AGENTS.md` | For agents: checks, rules, gotchas, these docs. |
 | `CLAUDE.md` | Loads `AGENTS.md` for Claude Code. Holds nothing else. |
-| `docs/ARCHITECTURE.md` | Folder map, rules, message flow, Bluetooth, widgets, meetings. |
-| `docs/DESIGN.md` | How the phone and the Mac editor look and move. |
-| `apps/host/README.md` | Running Deck for Mac, its fake mode and its pictures. |
-| `packages/mac_actions/README.md` | What the macOS plugin does and where its contract is. |
-| `apps/deck/README.md` | Flutter template, not maintained. |
-| `packages/deck_protocol/README.md`, `CHANGELOG.md` | Flutter templates, not maintained. |
-| `apps/deck/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md` | Flutter template, not maintained. |
+| `docs/ARCHITECTURE.md` | How it works: folder map, rules, message flow, widgets, meetings, macOS actions, Bluetooth. |
+| `docs/DESIGN.md` | How it looks and moves, on the phone and in the Mac editor. |
+
+A package or app gets no README of its own; what it needs goes in one of these.
 
 ## Writing
 

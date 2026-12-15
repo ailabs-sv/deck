@@ -198,6 +198,12 @@ cd apps/host && flutter run -d macos --dart-define=FAKE=true   # pretend phone a
 cd apps/deck && flutter run --dart-define=FAKE=true            # pretend Mac
 ```
 
+The fake Mac keeps its own deck in `~/Library/Application Support/Deck (fake)`.
+The real one keeps the light or dark choice in `settings.json`, next to
+`deck.json`. To see the Mac window without running it,
+`flutter test test/pictures_test.dart --dart-define=OUT=<folder>` in `apps/host`
+writes pictures of it in light and dark.
+
 | Folder | What is in it |
 | --- | --- |
 | `packages/deck_protocol` | Shared models and messages |
