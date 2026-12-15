@@ -1,24 +1,59 @@
-# Installing Deck
+<p align="center">
+  <img src="apps/host/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png" width="128" height="128" alt="Deck icon">
+</p>
 
-Deck turns an Android phone into a stream deck for your Mac. The phone and the
-Mac talk over Bluetooth, so it also works on public Wi-Fi that keeps devices
-apart. It has two parts, and you need both:
+<h1 align="center">Deck</h1>
+
+<p align="center">Your Android phone as a stream deck for your Mac, over Bluetooth.</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/macOS-12%2B-black" alt="macOS 12 or later">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-black" alt="Android 7.0 or later">
+  <img src="https://img.shields.io/badge/Flutter-stable-black" alt="Flutter">
+</p>
+
+Deck shows a page of buttons on your phone and runs them on your Mac. The two
+talk over Bluetooth, not Wi-Fi, so it works in cafés, hotels and offices whose
+network keeps devices apart.
+
+## Features
+
+- **Apps.** Open or bring an app to the front, with its real icon. A dot shows
+  which apps are open, and the one you are using is highlighted. Hold an app to
+  send it to another monitor.
+- **Shortcuts.** Copy, paste, screenshot, or any keyboard shortcut.
+- **Links.** Open a website, shown with its own icon.
+- **Widgets.** CPU, memory, disk, battery, network, a clock, a focus timer,
+  keep awake, the microphone, and how much of your Claude Code or Codex usage is
+  left.
+- **Meetings and media.** While you are in a call or playing something, a page
+  with the right controls appears on its own.
+- **Your layout.** Pages of big, wide and small buttons, edited on the Mac. Drag
+  buttons around on the phone. Light and dark, upright or sideways.
+
+## How it works
 
 | Part | Runs on | Folder |
 | --- | --- | --- |
-| **Deck** | Android phone | `apps/deck` |
-| **Deck for Mac** | Mac | `apps/host` |
+| **Deck** | Android phone | [`apps/deck`](apps/deck) |
+| **Deck for Mac** | Mac | [`apps/host`](apps/host) |
 
-There are no signed downloads yet, so for now you build both from source. It
-takes about ten minutes the first time.
+The phone only says which button was pressed; the Mac decides what that button
+does. Nothing the phone sends can run a command, a path or a URL the Mac did not
+already have. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 > [!WARNING]
 > Pairing and encryption are not done yet. Until they are, anyone within
 > Bluetooth range who runs Deck can connect to your Mac and press the buttons you
 > set up. Quit Deck for Mac when you are not using it.
 
-## Requirements
+## Installation
 
+There are no signed downloads yet, so for now you build both apps from source.
+It takes about ten minutes the first time.
+
+### Requirements
 - A Mac with Bluetooth, on macOS 12 Monterey or later.
 - An Android phone with Bluetooth LE, on Android 7.0 or later.
 - [Flutter](https://docs.flutter.dev/get-started/install/macos) on the stable
@@ -29,14 +64,14 @@ takes about ten minutes the first time.
   macOS.
 - A USB cable for the phone, or wireless debugging.
 
-## 1. Get the code
+### 1. Get the code
 
 ```sh
 git clone https://github.com/ailabs-sv/Deck.git
 cd Deck
 ```
 
-## 2. Install Deck for Mac
+### 2. Install Deck for Mac
 
 ```sh
 cd apps/host
@@ -54,7 +89,7 @@ The first time it opens:
    in System Settings › Privacy & Security › Accessibility. Until then those
    buttons show "Not allowed" on the phone.
 
-### Signing (optional)
+#### Signing (optional)
 
 The build is signed ad hoc, which is enough to run it on your own Mac. macOS
 ties the Accessibility permission to the signature, though, so after every
@@ -68,7 +103,7 @@ DEVELOPMENT_TEAM = YOURTEAMID
 
 Git ignores this file, so your team ID stays on your machine.
 
-## 3. Install Deck on the phone
+### 3. Install Deck on the phone
 
 1. Turn on Developer options on the phone (tap *Build number* seven times in
    *About phone*), then turn on **USB debugging**. On Xiaomi phones also turn on
@@ -104,7 +139,7 @@ Git ignores this file, so your team ID stays on your machine.
 > theme and accent colour. Its buttons come back from the Mac. To keep
 > everything, use `adb install -r build/app/outputs/flutter-apk/app-release.apk`.
 
-## 4. Connect
+### 4. Connect
 
 1. Open Deck for Mac and keep it running.
 2. Open Deck on the phone and allow **Nearby devices** (on Android 11 and older
@@ -144,19 +179,26 @@ updates.
 | `flutter install` finds no device | Check the cable and USB debugging, then run `adb devices` and accept the prompt on the phone. |
 | macOS says the app "cannot be opened" | You copied a build made on another Mac. Build it on yours, or right-click it, choose Open, and confirm. |
 
-## For developers
+## Development
 
-Each app runs with fakes as well, without Bluetooth or a phone:
+Both apps also run with fakes, without Bluetooth or a second device:
 
 ```sh
 cd apps/host && flutter run -d macos --dart-define=FAKE=true   # pretend phone and apps
 cd apps/deck && flutter run --dart-define=FAKE=true            # pretend Mac
 ```
 
-How the parts fit is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and how
-the phone looks and moves in [docs/DESIGN.md](docs/DESIGN.md). The app icon is
-made by [design/icon/generate.mjs](design/icon/generate.mjs).
+| Folder | What is in it |
+| --- | --- |
+| `packages/deck_protocol` | Shared models and messages |
+| `packages/deck_ui` | How a page looks and moves |
+| `packages/deck_link` | Bluetooth for both sides |
+| `packages/mac_actions` | The macOS side of every action |
+| `design/icon` | The app icon and the script that draws it |
+
+How the phone looks and moves is described in [docs/DESIGN.md](docs/DESIGN.md).
+Issues and pull requests are welcome; for anything large, open an issue first.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Ai Labs
