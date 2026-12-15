@@ -17,6 +17,16 @@ Deck shows a page of buttons on your phone and runs them on your Mac. The two
 talk over Bluetooth, not Wi-Fi, so it works in cafés, hotels and offices whose
 network keeps devices apart.
 
+<p align="center">
+  <img src="docs/screenshots/home-upright-dark.png" width="19%" alt="A page of apps and shortcuts, dark">
+  <img src="docs/screenshots/home-upright-light.png" width="19%" alt="The same page, light">
+  <img src="docs/screenshots/system-upright-dark.png" width="19%" alt="System widgets: CPU, memory, agent limits, battery, timer">
+  <img src="docs/screenshots/menu-big-upright-dark.png" width="19%" alt="Holding an app to pick its monitor">
+</p>
+<p align="center">
+  <img src="docs/screenshots/home-sideways-dark.png" width="78%" alt="The deck sideways">
+</p>
+
 ## Features
 
 - **Apps.** Open or bring an app to the front, with its real icon. A dot shows
@@ -195,6 +205,7 @@ cd apps/deck && flutter run --dart-define=FAKE=true            # pretend Mac
 | `packages/deck_link` | Bluetooth for both sides |
 | `packages/mac_actions` | The macOS side of every action |
 | `design/icon` | The app icon and the script that draws it |
+| `docs/screenshots` | Made by `apps/deck/test/pictures_test.dart` with `ICONS` set |
 
 How the phone looks and moves is described in [docs/DESIGN.md](docs/DESIGN.md).
 Issues and pull requests are welcome; for anything large, open an issue first.

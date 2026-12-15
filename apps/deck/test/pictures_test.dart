@@ -15,7 +15,8 @@ import 'support.dart';
 
 /// Writes pictures to look at:
 /// flutter test test/pictures_test.dart --dart-define=OUT=/some/folder --dart-define=LUCIDE=/path/to/Lucide300.ttf
-const _out = String.fromEnvironment('OUT'), _lucide = String.fromEnvironment('LUCIDE');
+/// and, for real app icons, --dart-define=ICONS=/folder/of/pngs named after each app.
+const _out = String.fromEnvironment('OUT'), _lucide = String.fromEnvironment('LUCIDE'), _icons = String.fromEnvironment('ICONS');
 
 Future<Uint8List> _icon(String name, int index) async {
   const size = 192.0;
@@ -58,7 +59,8 @@ void main() {
       await (FontLoader('packages/lucide_icons_flutter/Lucide300')..addFont(font)).load();
       final names = {for (final k in sampleLayout.keys) if (k.isApp) k.label};
       for (final (i, name) in names.indexed) {
-        icons[contentHash(name.codeUnits)] = await _icon(name, i);
+        final real = File('$_icons/$name.png');
+        icons[contentHash(name.codeUnits)] = _icons.isNotEmpty && real.existsSync() ? real.readAsBytesSync() : await _icon(name, i);
       }
     });
     final layout = DeckLayout(pages: [
@@ -81,6 +83,7 @@ void main() {
         fakeReadings(120, {105, 108}, DateTime(2026, 12, 14, 14, 5)).forEach((id, r) => deck.reading(id).value = r);
         await show(tester, deck, size: size, mode: mode, pixels: 2);
         await wait(tester, 300);
+        await shoot(tester, 'home-$name');
 
         for (final (what, id) in [('small', 5), ('big', 2)]) {
           final finger = await tester.startGesture(tester.getCenter(button(id)));
